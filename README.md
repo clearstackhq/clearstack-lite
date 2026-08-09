@@ -1,0 +1,99 @@
+# Memory & Continuity (Lite)
+
+Plain-text memory for Claude Code. Two skills that create three markdown files
+your agent writes and reads, so a fresh session already knows the project.
+
+No database, no server, no network calls. Three files you can read yourself.
+
+## The problem it addresses
+
+Every new session starts empty. You re-explain the project, re-state the
+constraints you already agreed, and re-discover the thing that broke last week.
+Claude Code's `CLAUDE.md` covers what the project *is*. It does not carry what
+happened, what was decided, or where you stopped.
+
+## Install
+
+```
+/plugin marketplace add clearstackhq/clearstack-lite
+/plugin install memory-continuity-lite@clearstack
+```
+
+Then, once per project:
+
+```
+/memory-init
+```
+
+If the marketplace add fails with an SSH error, GitHub `owner/repo` sources
+clone over SSH by default. Set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` and try
+again.
+
+## What it creates
+
+Three files under `memory/`, plus a boot block appended to your `CLAUDE.md`.
+
+| File | Job |
+|---|---|
+| `PROJECT.md` | What the project is right now. Edited in place, stays under one screen |
+| `DECISIONS.md` | Settled choices and why. Append only |
+| `SESSIONS.md` | What happened and when. Append only |
+
+`memory-init` reads your repo before writing any of it: the README, the build
+and test config, the entry point, the layout. It runs your test command and
+records whether it passed. Every claim in `PROJECT.md` comes from a file it read
+or a command it ran.
+
+`checkpoint` records what a future session would otherwise have to rediscover. It
+applies one test to every candidate line: would a future session waste time, or
+repeat a mistake, without this? Anything that fails is dropped rather than
+shortened.
+
+## Check it yourself, in one session
+
+Install it, run `/memory-init`, do a normal session's work, then run
+`/checkpoint`. Open a **fresh** session and ask:
+
+> What is this project, how do I run the tests, and what should I do next?
+
+If it cannot answer from the files alone, you have lost ten minutes and you
+found that out immediately rather than after a month.
+
+## What it does not do
+
+- It does not make the model smarter and it does not write your code.
+- It is not a vector database and it is not agent orchestration. It is two
+  skills and three markdown files.
+- On a large codebase `PROJECT.md` grows past one screen, which is the exact
+  problem it exists to prevent. Trimming it is manual in this pack.
+- Session start-up is manual here. The boot block tells the session to read the
+  files; nothing automates that for you.
+- It requires Claude Code. If you use something else, this does nothing for you.
+
+## The full stack
+
+This free pack is two of six skills. It is not time limited and not crippled:
+both skills do the whole job they describe.
+
+The paid pack adds the four that automate what this one leaves to you:
+
+- `catchup` cold-boots a session from your memory files
+- `safe-compact` saves state before your context gets compacted
+- `decide` locks a decision together with its reasoning
+- `prune` removes stale claims, with your approval
+
+Nine files, about 14 KB, all plain markdown you can read before running
+anything. EUR 29, one time, at <https://getclearstack.carrd.co>
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Use it, change it, ship it.
+
+The paid pack is licensed separately and more restrictively.
+
+## Not affiliated with Anthropic
+
+Clearstack is an independent product. It is not affiliated with, endorsed by, or
+sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic.
+
+Support: clearstack.support@gmail.com

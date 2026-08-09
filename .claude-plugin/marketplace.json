@@ -1,0 +1,32 @@
+{
+  "name": "clearstack",
+  "description": "Claude Code skill packs. No bloat.",
+  "owner": {
+    "name": "Clearstack",
+    "email": "clearstack.support@gmail.com",
+    "url": "https://getclearstack.carrd.co"
+  },
+  "plugins": [
+    {
+      "name": "memory-continuity-lite",
+      "source": "./plugins/memory-continuity-lite",
+      "displayName": "Memory & Continuity (Lite)",
+      "description": "Plain-text memory for Claude Code. Sets up three markdown files your agent writes and reads, so a fresh session already knows the project.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "memory",
+        "continuity",
+        "context",
+        "session-management",
+        "markdown"
+      ],
+      "author": {
+        "name": "Clearstack",
+        "url": "https://getclearstack.carrd.co"
+      },
+      "homepage": "https://getclearstack.carrd.co",
+      "license": "MIT"
+    }
+  ]
+}
