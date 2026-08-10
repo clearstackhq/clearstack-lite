@@ -25,10 +25,6 @@ Then, once per project:
 /memory-init
 ```
 
-If the marketplace add fails with an SSH error, GitHub `owner/repo` sources
-clone over SSH by default. Set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` and try
-again.
-
 ## What it creates
 
 Three files under `memory/`, plus a boot block appended to your `CLAUDE.md`.
