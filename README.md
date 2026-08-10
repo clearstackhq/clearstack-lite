@@ -14,9 +14,17 @@ happened, what was decided, or where you stopped.
 
 ## Install
 
+**Claude Code** (verified):
+
 ```
 /plugin marketplace add clearstackhq/clearstack-lite
 /plugin install memory-continuity-lite@clearstack
+```
+
+**Any other agent with a skills directory** (written for, not verified):
+
+```
+npx skills add clearstackhq/clearstack-lite
 ```
 
 Then, once per project:
@@ -24,6 +32,10 @@ Then, once per project:
 ```
 /memory-init
 ```
+
+`memory-init` writes its boot block to the instruction file your agent actually
+reads, using `AGENTS.md` or `CLAUDE.md` depending on what the project already
+has. It tells you which one it chose.
 
 ## What it creates
 
@@ -64,7 +76,12 @@ found that out immediately rather than after a month.
   problem it exists to prevent. Trimming it is manual in this pack.
 - Session start-up is manual here. The boot block tells the session to read the
   files; nothing automates that for you.
-- It requires Claude Code. If you use something else, this does nothing for you.
+- **It is tested on Claude Code and nowhere else.** The skills are written to
+  work with any agent that reads a skills directory, and the memory files
+  themselves are plain markdown with nothing agent-specific in them. But
+  "written to work" is not "verified to work", and only Claude Code has been
+  verified. If you run it elsewhere and something is wrong, tell us and it gets
+  fixed.
 
 ## The full stack
 

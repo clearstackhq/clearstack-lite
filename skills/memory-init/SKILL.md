@@ -1,12 +1,12 @@
 ---
 name: memory-init
-description: One-time setup for a project. Creates the memory files, fills them from what the project actually contains, and adds the boot block to CLAUDE.md.
+description: One-time setup for a project. Creates the memory files, fills them from what the project actually contains, and adds the boot block to your agent's instruction file.
 disable-model-invocation: true
 ---
 
 Run once per project. Gives `checkpoint` somewhere to read and write.
 
-This is not Claude Code's built-in `/init`. That one writes a `CLAUDE.md` describing your codebase, and it is worth running. This one creates the files that carry state between sessions, and it leaves an existing `CLAUDE.md` standing.
+If you use Claude Code, this is not its built-in `/init`. That one writes a `CLAUDE.md` describing your codebase, and it is worth running. This one creates the files that carry state between sessions, and it leaves any existing instruction file standing.
 
 ## The three files
 
@@ -21,7 +21,7 @@ All under `memory/`. Each has one job, and the split is what keeps the first one
 ## Steps
 
 1. **Survey first.**
-   Read `CLAUDE.md` if it is there. List `memory/`.
+   Read the instruction file your agent reads, if the project has one: `AGENTS.md`, `CLAUDE.md`, or your agent's equivalent. List `memory/`.
    Done when you can name which of the four target files already exist.
 
 2. **Back up anything that exists.**
@@ -46,9 +46,14 @@ All under `memory/`. Each has one job, and the split is what keeps the first one
    Each gets its heading and one real first entry: for decisions, any choice already visible in the project's config or docs; for sessions, today's setup run. The `checkpoint` skill owns the session entry shape and repeats it there.
    Done when both files exist and neither first entry is a placeholder.
 
-6. **Add the boot block to `CLAUDE.md`.**
-   Append the Memory section, using the copy below. Keep everything already in the file. Where a rule there clashes with the block, keep both and name the two lines that disagree.
-   Done when the block is present and nothing that was in the file is gone.
+6. **Add the boot block to your agent's instruction file.**
+   Write it to the file your agent actually reads at the start of a session:
+   - If the project already has `AGENTS.md`, use that.
+   - Otherwise, if it already has `CLAUDE.md`, use that.
+   - If it has neither, create the one your own agent reads. Claude Code reads `CLAUDE.md`; several other agents read `AGENTS.md`. Pick the correct one for yourself rather than guessing, and say in your report which file you chose and why.
+
+   Append the Memory section using the copy below. Keep everything already in the file. Where a rule there clashes with the block, keep both and name the two lines that disagree.
+   Done when the block is present in the right file and nothing that was in it is gone.
 
 7. **Prove it works.**
    Re-read the three files as though you had never seen this project, and state the brief they give on their own.
