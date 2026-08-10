@@ -81,6 +81,22 @@ The paid pack adds the four that automate what this one leaves to you:
 Nine files, about 14 KB, all plain markdown you can read before running
 anything. EUR 29, one time, at <https://getclearstack.carrd.co>
 
+## Privacy
+
+This plugin makes no network calls, collects no telemetry, and sends nothing
+anywhere. It has no account, no analytics, and nothing to opt out of.
+
+What it touches, and nothing else:
+
+- **Reads** files already in your project, so it can describe them accurately
+- **Writes** three markdown files under `memory/`, and appends one block to your
+  `CLAUDE.md`
+- **Backs up** any file it is about to modify to `<filename>.bak` first
+
+All of it is plain text you can read before and after running it. You can verify
+every claim above by reading the two `SKILL.md` files, which are the entire
+plugin. There is nothing else in it.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). Use it, change it, ship it.
