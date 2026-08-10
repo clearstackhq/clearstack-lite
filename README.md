@@ -81,6 +81,23 @@ The paid pack adds the four that automate what this one leaves to you:
 Nine files, about 14 KB, all plain markdown you can read before running
 anything. EUR 29, one time, at <https://getclearstack.carrd.co>
 
+## Repository layout
+
+The two skills appear twice in this repository, on purpose:
+
+```
+skills/<name>/SKILL.md                              for the skills CLI
+plugins/memory-continuity-lite/skills/<name>/SKILL.md   for Claude Code plugins
+```
+
+Claude Code installs plugins from `.claude-plugin/marketplace.json`, which points
+at `plugins/memory-continuity-lite`. The `npx skills` CLI looks for a top-level
+`skills/` directory instead and does not search `plugins/`. Supporting both
+means carrying both paths.
+
+**The two copies must stay identical.** If you change a skill, change it in both
+places in the same commit.
+
 ## Privacy
 
 This plugin makes no network calls, collects no telemetry, and sends nothing
